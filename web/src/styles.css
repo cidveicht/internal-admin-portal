@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  body { @apply bg-ink-50 text-ink-900; }
+  *:focus-visible {
+    outline: 2px solid theme('colors.accent.500');
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium
+           transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-accent-500 text-white hover:bg-accent-600; }
+  .btn-ghost   { @apply btn bg-transparent text-ink-700 hover:bg-ink-100; }
+  .btn-outline { @apply btn border border-ink-200 bg-white text-ink-900 hover:bg-ink-100; }
+  .btn-danger  { @apply btn bg-red-600 text-white hover:bg-red-700; }
+
+  .card {
+    @apply bg-white border border-ink-200 rounded-lg;
+  }
+
+  .input, .select, .textarea {
+    @apply w-full rounded-md border border-ink-200 bg-white px-3 py-2 text-sm
+           text-ink-900 placeholder:text-ink-500
+           focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20 focus:outline-none;
+  }
+
+  .label {
+    @apply block text-xs font-medium uppercase tracking-wide text-ink-500 mb-1;
+  }
+
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  .table th {
+    @apply px-3 py-2 font-medium text-ink-500 uppercase text-xs tracking-wide
+           border-b border-ink-200;
+  }
+  .table td {
+    @apply px-3 py-2 border-b border-ink-100 text-ink-900;
+  }
+  .table tbody tr:hover { @apply bg-ink-50; }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .badge-active   { @apply badge bg-emerald-100 text-emerald-800; }
+  .badge-on-hold  { @apply badge bg-amber-100 text-amber-800; }
+  .badge-closed   { @apply badge bg-ink-100 text-ink-700; }
+
+  .role-admin    { @apply badge bg-purple-100 text-purple-800; }
+  .role-manager  { @apply badge bg-blue-100 text-blue-800; }
+  .role-analyst  { @apply badge bg-teal-100 text-teal-800; }
+  .role-viewer   { @apply badge bg-ink-100 text-ink-700; }
+}
